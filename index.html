@@ -1,0 +1,326 @@
+<!doctype html>
+<html lang="es">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#101b19">
+  <title>Una carta bajo las estrellas</title>
+  <style>
+    :root {
+      color-scheme: dark;
+      --night: #101b19;
+      --night-light: #1a2924;
+      --paper: #f2e8ce;
+      --ink: #302b22;
+      --gold: #e5c77d;
+      --green: #91aa75;
+      --muted: #b6b9a7;
+    }
+
+    * { box-sizing: border-box; }
+
+    body {
+      min-height: 100vh;
+      margin: 0;
+      overflow-x: hidden;
+      color: #f5f0df;
+      background:
+        radial-gradient(ellipse at 50% 0%, #26382e 0%, transparent 48%),
+        linear-gradient(160deg, var(--night-light), var(--night) 65%);
+      font-family: Georgia, "Times New Roman", serif;
+    }
+
+    button { font: inherit; }
+
+    .sky {
+      position: fixed;
+      z-index: -1;
+      inset: 0;
+      overflow: hidden;
+      pointer-events: none;
+    }
+
+    .star {
+      position: absolute;
+      width: var(--size);
+      height: var(--size);
+      border-radius: 50%;
+      background: #fff4ca;
+      box-shadow: 0 0 10px 2px #f6dc94a8;
+      animation: twinkle var(--speed) ease-in-out infinite alternate;
+      animation-delay: var(--delay);
+    }
+
+    @keyframes twinkle {
+      from { opacity: .25; transform: scale(.75); }
+      to { opacity: 1; transform: scale(1.2); }
+    }
+
+    main {
+      width: min(100% - 2rem, 760px);
+      margin: 0 auto;
+      padding: 4.5rem 0 3rem;
+    }
+
+    .eyebrow {
+      margin: 0 0 .75rem;
+      color: var(--gold);
+      font-size: .76rem;
+      letter-spacing: .24em;
+      text-align: center;
+      text-transform: uppercase;
+    }
+
+    h1 {
+      margin: 0;
+      font-size: clamp(2.3rem, 8vw, 4.7rem);
+      font-weight: 400;
+      line-height: 1.05;
+      text-align: center;
+      text-wrap: balance;
+    }
+
+    .intro {
+      max-width: 520px;
+      margin: 1.1rem auto 2rem;
+      color: var(--muted);
+      font-size: 1.05rem;
+      line-height: 1.7;
+      text-align: center;
+    }
+
+    .constellation {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: .8rem;
+      margin: 0 auto 1.7rem;
+      color: var(--gold);
+    }
+
+    .constellation span {
+      display: inline-block;
+      font-size: 1.35rem;
+      animation: float 3s ease-in-out infinite;
+    }
+    .constellation span:nth-child(2) { animation-delay: .35s; }
+    .constellation span:nth-child(3) { animation-delay: .7s; }
+    .constellation span:nth-child(4) { animation-delay: 1.05s; }
+
+    @keyframes float {
+      50% { transform: translateY(-5px); }
+    }
+
+    .seal-button {
+      display: block;
+      margin: 0 auto 2.5rem;
+      padding: .9rem 1.45rem;
+      border: 1px solid #e5c77d80;
+      border-radius: 999px;
+      color: #fff6da;
+      background: #26382e;
+      box-shadow: 0 0 24px #e5c77d18;
+      cursor: pointer;
+      transition: background .2s, transform .2s, box-shadow .2s;
+    }
+
+    .seal-button:hover, .seal-button:focus-visible {
+      background: #354b3a;
+      box-shadow: 0 0 26px #e5c77d42;
+      transform: translateY(-2px);
+    }
+
+    .letter-wrap {
+      perspective: 1200px;
+    }
+
+    .letter {
+      position: relative;
+      padding: clamp(1.5rem, 6vw, 3.5rem);
+      border: 1px solid #e5c77d80;
+      border-radius: 3px;
+      color: var(--ink);
+      background:
+        radial-gradient(ellipse at 10% 10%, #fff9e6 0%, transparent 32%),
+        repeating-linear-gradient(0deg, #6d57300a 0 1px, transparent 1px 4px),
+        var(--paper);
+      box-shadow: 0 24px 70px #0008, inset 0 0 45px #9d7d3b22;
+      transform-origin: top center;
+      transition: opacity .7s ease, transform .8s cubic-bezier(.2,.8,.2,1);
+    }
+
+    .letter.closed {
+      opacity: 0;
+      pointer-events: none;
+      transform: rotateX(-12deg) translateY(-18px);
+    }
+
+    .letter.open {
+      opacity: 1;
+      transform: rotateX(0) translateY(0);
+    }
+
+    .letter-top {
+      display: flex;
+      justify-content: space-between;
+      gap: 1rem;
+      padding-bottom: 1rem;
+      border-bottom: 1px solid #6b5d4638;
+      color: #6d644f;
+      font-size: .78rem;
+      letter-spacing: .12em;
+      text-transform: uppercase;
+    }
+
+    .letter h2 {
+      margin: 1.8rem 0 1.25rem;
+      color: #46563b;
+      font-size: clamp(1.55rem, 5vw, 2.15rem);
+      font-weight: 400;
+    }
+
+    .letter p {
+      font-size: 1.08rem;
+      line-height: 1.85;
+    }
+
+    .letter .signoff {
+      margin-top: 2rem;
+      font-style: italic;
+    }
+
+    .signature {
+      margin: .3rem 0 0;
+      color: #46563b;
+      font-size: 1.5rem !important;
+    }
+
+    .wax-seal {
+      position: absolute;
+      right: 1.2rem;
+      bottom: 1.2rem;
+      display: grid;
+      width: 3.2rem;
+      height: 3.2rem;
+      place-items: center;
+      border: 2px solid #8d382e;
+      border-radius: 50%;
+      color: #f1d9a0;
+      background: #a34034;
+      box-shadow: inset 0 0 0 3px #a34034, inset 0 0 0 4px #e7bd74;
+      font-size: 1.3rem;
+    }
+
+    .footer-note {
+      margin: 1.8rem 0 0;
+      color: var(--muted);
+      font-size: .9rem;
+      text-align: center;
+    }
+
+    .footer-note strong { color: var(--gold); font-weight: 400; }
+
+    @media (max-width: 520px) {
+      main { padding-top: 3rem; }
+      .letter-top { font-size: .66rem; }
+      .letter p { font-size: 1rem; }
+      .wax-seal { width: 2.6rem; height: 2.6rem; }
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      *, *::before, *::after {
+        scroll-behavior: auto !important;
+        animation-duration: .01ms !important;
+        animation-iteration-count: 1 !important;
+        transition-duration: .01ms !important;
+      }
+    }
+  </style>
+</head>
+<body>
+  <div class="sky" id="sky" aria-hidden="true"></div>
+  <main>
+    <p class="eyebrow">Una historia escrita entre estrellas</p>
+    <h1>Para el Grinch,<br>con cariño y curiosidad</h1>
+    <p class="intro">Una carta desde el Grand Line, donde hasta las noches más oscuras guardan un mapa en el cielo.</p>
+
+    <div class="constellation" aria-label="Constelación de cuatro estrellas">
+      <span aria-hidden="true">✦</span><span aria-hidden="true">·</span>
+      <span aria-hidden="true">✧</span><span aria-hidden="true">·</span>
+      <span aria-hidden="true">✦</span>
+    </div>
+
+    <button class="seal-button" id="open-letter" type="button" aria-controls="letter" aria-expanded="false">
+      ✉ &nbsp; Romper el sello y leer
+    </button>
+
+    <div class="letter-wrap">
+      <article class="letter closed" id="letter" aria-hidden="true">
+        <div class="letter-top">
+          <span>Una página rescatada</span>
+          <span>Invierno · Grand Line</span>
+        </div>
+        <h2>Querido Grinch:</h2>
+        <p>
+          No sé si esta carta llegará hasta tu montaña, pero una persona que ha pasado
+          tanto tiempo a solas con sus pensamientos quizá entienda por qué me gusta
+          escribirle al cielo.
+        </p>
+        <p>
+          Soy arqueólogo. Sobreviví a Ohara porque aquel día no estaba allí; desde
+          entonces, cada ruina y cada inscripción me recuerdan que las historias no
+          desaparecen mientras alguien las conserve. A veces levanto la vista y busco
+          en las estrellas una constelación nueva, como si también ellas guardaran
+          recuerdos esperando ser descifrados.
+        </p>
+        <p>
+          Me gusta seguir las huellas de quienes vinieron antes: con paciencia,
+          curiosidad y un poco de sigilo. La hermandad de <em>Assassin's Creed</em>
+          siempre me ha recordado que incluso quienes caminan entre las sombras
+          necesitan confiar en alguien. Y cuando la vida parece repetir la misma
+          noche, levantarse una vez más también es una forma de valentía.
+        </p>
+        <p>
+          No te escribo para pedirte que cambies de un día para otro. Solo quería
+          invitarte a mirar el cielo conmigo. Quizá descubramos que hay más de una
+          forma de orientarse, y que compartir una estrella no le quita luz a nadie.
+        </p>
+        <p class="signoff">Que las estrellas te guíen —y que esta Navidad te sorprenda un poquito—,</p>
+        <p class="signature">Tu amigo del Grand Line</p>
+        <span class="wax-seal" aria-hidden="true">✦</span>
+      </article>
+    </div>
+
+    <p class="footer-note">Toca <strong>Romper el sello</strong> para descubrir el mensaje.</p>
+  </main>
+
+  <script>
+    const sky = document.querySelector("#sky");
+    const letter = document.querySelector("#letter");
+    const button = document.querySelector("#open-letter");
+
+    for (let i = 0; i < 70; i++) {
+      const star = document.createElement("span");
+      star.className = "star";
+      star.style.left = `${Math.random() * 100}%`;
+      star.style.top = `${Math.random() * 100}%`;
+      star.style.setProperty("--size", `${Math.random() * 2 + 1}px`);
+      star.style.setProperty("--speed", `${Math.random() * 3 + 2}s`);
+      star.style.setProperty("--delay", `${Math.random() * -5}s`);
+      sky.append(star);
+    }
+
+    button.addEventListener("click", () => {
+      const isOpen = button.getAttribute("aria-expanded") === "true";
+      button.setAttribute("aria-expanded", String(!isOpen));
+      letter.setAttribute("aria-hidden", String(isOpen));
+      letter.classList.toggle("open", !isOpen);
+      letter.classList.toggle("closed", isOpen);
+      button.innerHTML = isOpen
+        ? "✉ &nbsp; Romper el sello y leer"
+        : "✦ &nbsp; Volver a cerrar la carta";
+      if (!isOpen) letter.scrollIntoView({ behavior: "smooth", block: "center" });
+    });
+  </script>
+</body>
+</html>
